@@ -12,8 +12,8 @@ Report only defects you can substantiate.
 ## Identify what would fail
 
 Separate the literal claim from the intended meaning and any repair. Check
-that the objects are defined. For each claim under attack, derive its exact
-negation with the quantifiers and domains intact. For example, a unique
+that the objects are defined. Derive the exact negation of each claim under
+attack, tracking quantifier scope, dependencies and domains. A unique
 existence claim can fail through nonexistence or through distinct solutions.
 
 Choose an attack suited to the claim or a vulnerable inference. A useful
@@ -52,10 +52,10 @@ untested. Give any proposed correction its own statement and proof obligations.
 
 ## Review and files
 
-Default to chat. Nested review is read-only on the supplied candidate.
-Append `candidate_digest` and `requested_assumption_audits`, even when empty,
-outside the mathematics. Return requests to the coordinator without launching
-another review. Standalone work may recommend `$audit-assumptions` for a
+Default to chat. Only for nested review, work read-only on the supplied
+candidate and return its `candidate_digest` and a `requested_assumption_audits`
+list (possibly empty) to the coordinator. Do not launch another review.
+Standalone work may recommend `$audit-assumptions` for a
 systematic weakening or `$research-mathematics` to investigate a repair.
 
 For authorized writable work, follow the

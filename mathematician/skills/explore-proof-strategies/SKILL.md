@@ -13,15 +13,15 @@ suggest `$formalize-concepts` or `$explore-mathematical-structure` as appropriat
 
 ## What changes between approaches?
 
-Look for genuinely different reasons the conclusion might hold. Explain the
-mechanism of each promising route, why it fits the hypotheses and where the
-difficulty lies. When changing representations, show how the result transfers
-back. Develop the comparison as far as it changes the choice of next step.
-If only one approach survives scrutiny, explain why.
+Seek genuinely different mechanisms even when a short proof is apparent.
+If the leading ideas rely on the same insight, explain the connection and
+look for an approach that avoids it. Include a route when it adds insight,
+changes the assumptions needed or offers a different way past the obstacle.
 
-Test the critical inference of each serious route where feasible. Identify
-what a failed test rules out. If several routes depend on the same doubtful
-step, make that dependence visible and reconsider the shared premise.
+Explain why each promising route fits the hypotheses and where the difficulty
+lies. When changing representations, show how the result transfers back.
+Test each critical inference where feasible. Identify what a failed test
+rules out. If only one approach survives scrutiny, explain why.
 
 For material experiments, follow
 [computational-checking.md](../research-mathematics/references/computational-checking.md).

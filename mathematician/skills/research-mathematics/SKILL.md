@@ -11,8 +11,9 @@ The checks below govern what you can claim. Discovery can proceed in any order.
 
 Default to chat without theory files. For authorized file-backed work or
 explicit history retrieval, follow the [research-memory rules](references/research-memory.md).
-The coordinator alone writes. Before searching for unpublished material, follow
-the [privacy rules](../explore-mathematical-structure/references/literature-and-privacy.md).
+The coordinator alone writes. Follow the
+[privacy rules](../explore-mathematical-structure/references/literature-and-privacy.md)
+before any external query that could expose unpublished material.
 
 ## 1. Identify the question
 
@@ -58,9 +59,11 @@ them as open. If isolation is unavailable, report the missing review.
 
 ## 5. Verify the central argument independently
 
-Use a fresh verifier on the stabilized version. For an independent derivation,
-send the exact question without the proposed solution. For a correctness audit,
-send the argument without persuasive commentary. Compare against the candidate.
+Use a fresh verifier. If requesting an independent derivation, send the
+exact question alone first and record the result before revealing the proof.
+In all cases, give the verifier the unchanged candidate and digest without
+persuasive commentary. Have it check the submitted argument against all four
+verification criteria and reconcile any differences with its own derivation.
 A material repair requires a new digest, both reviews and fresh verification.
 
 ## 6. Report the result
@@ -68,10 +71,10 @@ A material repair requires a new digest, both reviews and fresh verification.
 Assign the warranted status. `PROVED` requires the full chain on one unchanged
 candidate. Distinguish a missing review from a mathematical gap.
 
-Explain the result, the decisive idea and the limits of the argument. Give
-enough detail to check it. Keep review records and technical provenance
-separate from the mathematics. For writable work, close the document and
-companion under the memory rules.
+Explain the decisive idea and give enough detail to check the result.
+Keep any review limitation brief. Keep digests and routing details internal
+unless requested. For writable work, close the document and companion under
+the memory rules.
 
 If the next task is substantial, suggest the relevant skill, such as
 `$explore-proof-strategies` for comparing approaches or

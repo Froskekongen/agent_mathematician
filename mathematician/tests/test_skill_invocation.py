@@ -65,7 +65,8 @@ class SkillInvocationTest(unittest.TestCase):
             with redirect_stdout(io.StringIO()):
                 installer["install"](SKILLS, root, dry_run=False)
             for path in root.rglob("*.md"):
-                for link in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
+                text = path.read_text(encoding="utf-8")
+                for link in re.findall(r"\]\(([^)]+)\)", text):
                     if link.startswith(("http://", "https://", "#")):
                         continue
                     target = (path.parent / link.split("#")[0]).resolve()
@@ -129,6 +130,31 @@ class SkillInvocationTest(unittest.TestCase):
         for caller, text in skills.items():
             if caller != "research-mathematics":
                 self.assertIsNone(automatic.search(" ".join(text.split())), caller)
+
+    def test_proved_requires_review_and_verification_on_the_same_version(self) -> None:
+        criteria = SKILLS / "research-mathematics" / "references" / "claim-resolution.md"
+        text = criteria.read_text(encoding="utf-8")
+        statuses = dict(
+            re.findall(r"^- `([A-Z]+)` (.*(?:\n  .*)*)", text, re.MULTILINE)
+        )
+        self.assertEqual(
+            set(statuses),
+            {"PROVED", "REFUTED", "INCOMPLETE", "CONJECTURAL", "UNRESOLVED"},
+        )
+        proved = " ".join(statuses["PROVED"].split())
+        for condition in (
+            "complete proof",
+            "both isolated reviews",
+            "fresh verification",
+            "unchanged candidate",
+            "material findings resolved",
+        ):
+            self.assertIn(condition, proved)
+        research = " ".join(self.skill_texts()["research-mathematics"].split())
+        self.assertRegex(
+            research,
+            r"material repair.{0,50}new digest.{0,50}both reviews.{0,50}fresh verification",
+        )
 
     def assert_shared_integrity_links(self, root: Path) -> None:
         integrity_path = root / "mathematical-integrity" / "SKILL.md"

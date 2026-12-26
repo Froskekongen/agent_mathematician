@@ -44,8 +44,9 @@ statement, definitions, hypotheses, quantifiers, dependencies, scope, status
 and provenance with the source. Verify added examples, formulas, diagrams and
 citations.
 
-If the proof has a gap or the reconstruction would change the result,
-identify the discrepancy and preserve the original status and any uncertainty.
+If a step cannot be justified or the reconstruction would change the result,
+identify the discrepancy. Attribute any status claim to the source and
+mark the reconstruction incomplete.
 Refer substantive proof work to `$research-mathematics`, targeted challenges to
 `$destroy-theory` or hypothesis questions to `$audit-assumptions`.
 

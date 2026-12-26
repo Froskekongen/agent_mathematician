@@ -53,11 +53,11 @@ Explain what each hypothesis in scope contributes and which questions remain
 unresolved. Show decisive counterexamples or interactions. Use a comparison
 table if it helps.
 
-Default to chat. Nested review is read-only on the supplied candidate.
-Append `candidate_digest` and `requested_attacks`, even when empty, outside
-the mathematics. Send requests back to the coordinator. A standalone audit
-may recommend `$destroy-theory` for a broader attack or `$research-mathematics`
-to prove a proposed weakening.
+Default to chat. Only for nested review, work read-only on the supplied
+candidate and return its `candidate_digest` and a `requested_attacks` list
+(possibly empty) to the coordinator. Do not launch another review.
+A standalone audit may recommend `$destroy-theory` for a broader attack or
+`$research-mathematics` to prove a proposed weakening.
 
 For authorized writable work, follow the
 [research-memory rules](../research-mathematics/references/research-memory.md)
