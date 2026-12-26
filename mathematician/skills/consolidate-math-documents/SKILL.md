@@ -1,6 +1,6 @@
 ---
 name: consolidate-math-documents
-description: Reconcile mathematical documents into one coherent account and safely retire the exact source pairs.
+description: Reconcile mathematical documents into one account and retire source pairs when requested.
 disable-model-invocation: true
 ---
 
@@ -13,15 +13,15 @@ by mathematical meaning. Follow the
 [research-memory rules](../research-mathematics/references/research-memory.md),
 and, before retiring any source, the
 [source-retirement rules](references/source-retirement.md). Consolidation may
-clarify existing mathematics; it does not certify new mathematics.
+clarify existing mathematics without certifying new results.
 
 ## 1. Fix the sources, target, and authority
 
 Start from an explicit deduplicated source list containing at least two
 mathematical documents in total. A preview changes no files. A writable run
 needs either an explicit absent Markdown target or an explicitly named existing
-canonical target. Exactly that target pair is writable; every source and source
-companion remains read-only until retirement.
+canonical target. Only that target pair is writable. Preserve the other source
+pairs unless the user also authorizes their retirement.
 
 Decide whether the documents develop one theory or connect several. In a
 temporary work area, preserve immutable copies and digests of the sources,
@@ -74,11 +74,12 @@ maps, file mechanics, digests, and database language stay outside the account.
 
 ## 4. Publish and retire safely
 
-After the draft stabilizes, construct and check the exact retirement plan under
-the source-retirement rules. Revalidate the frozen source digests, database
-revisions, and target baseline. Publish and close the target pair under the
-research-memory rules, recheck the fixed retirement plan, apply it, and check
-the target once more after retirement.
+If retirement is authorized, construct and check the exact retirement plan
+under the source-retirement rules once the draft stabilizes. In every writable
+run, revalidate the frozen source digests, database revisions and target
+baseline. Publish and close the target pair under the research-memory rules.
+Only for authorized retirement, recheck the fixed plan, apply it and check
+the target once more.
 
 A writable run finishes only when the target pair validates, every source item
 is accounted for, every authorized retired source pair is absent and
