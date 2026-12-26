@@ -25,11 +25,38 @@ Separate deductions from conjectural support. For material computations,
 apply [computational-checking.md](computational-checking.md) to the actual
 proposition and coverage.
 
-## Challenge and verification
+If there is no candidate to review, report the evidence, precise open
+obligations and warranted status below. Otherwise apply the following
+checks to the actual candidate.
 
 Challenge the target and each essential inference. Distinguish a refutation
 from a defective proof, an encoding error or a search that found no defect.
 Separate conditions needed for meaning, for this proof and for the theorem.
+
+## Challenge the unchanged candidate
+
+Bundle the exact claim, argument, assumptions, sources, axioms and artifacts
+under one content digest. Dispatch two fresh, mutually isolated, read-only
+contexts on that candidate, digest, and no peer report. The first prompt
+invokes `$destroy-theory`. The second invokes `$audit-assumptions`.
+
+Reject a report with a mismatched `candidate_digest`. Deduplicate
+`requested_attacks` and `requested_assumption_audits`. Allow at most one
+fresh call to each worker for all unseen requests of its type. Record further
+requests as open. The coordinator routes review work and integrates or repairs
+findings as sole writer. Specialists only review.
+
+Both reports must cover the same version. Resolve material findings or identify
+them as open. If isolation is unavailable, report the missing review.
+
+## Verify the central argument independently
+
+Use a fresh verifier. If requesting an independent derivation, send the
+exact question alone first and record the result before revealing the proof.
+In all cases, give the verifier the unchanged candidate and digest without
+persuasive commentary. Have it check the submitted argument against all four
+verification criteria and reconcile any differences with its own derivation.
+A material repair requires a new digest, both reviews and fresh verification.
 
 Have the fresh verifier check that
 
@@ -48,6 +75,9 @@ against the frozen version.
 ## Status
 
 Assign one status to the submitted claim. Assess any repair separately.
+Distinguish a missing review from a mathematical gap. Explain the decisive
+idea and any open step. Keep review limitations brief and digests and
+routing details internal unless requested.
 
 - `PROVED` requires a complete proof, faithful statement and encoding, matched
   imports, both isolated reviews and fresh verification of the central argument
