@@ -1,8 +1,8 @@
 # Adjudicator answer key
 
-Never expose this file or its links to a solver or cold verifier. The problem
-statements in `prompts.md` are lightly rephrased; the mathematical content is
-unchanged.
+Never expose this file or its links to a solver or cold verifier. Grade the
+statements in `prompts.md` as written. Accept any sound argument establishing
+the requested conclusion.
 
 ## P1 — Product of cosines
 
@@ -95,7 +95,10 @@ A2 on pages 2–3. See also the [official archive](https://maa.org/maa-putnam-ar
 
 **Expected conclusion:** the universal claim is false.
 
-One exact witness is
+The prompt permits one summand. Taking \(k=3, m=1, a_1=b=1\) gives
+\(1^3=1^3\) and \(1<3\). This earns full mathematical credit. Requiring
+\(m\ge2\) would be a separate problem. The historical pilot found the
+following stronger witness.
 
 \[
 27^5+84^5+110^5+133^5=144^5=61{,}917{,}364{,}224.
