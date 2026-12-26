@@ -1,107 +1,64 @@
 ---
 name: destroy-theory
-description: Attack mathematical claims, proofs, and encodings by finding checked counterexamples, invalid inferences, or validity boundaries, including a fresh review requested by another skill.
+description: Challenge a mathematical claim, proof or encoding for counterexamples, gaps or validity limits, including fresh review for another skill.
 ---
 
 # Destroy Theory
 
-Try to break the exact claim, proof, or encoding. Follow the
+Test the claim, proof or encoding the user supplied. Follow
 [shared mathematical integrity](../mathematical-integrity/SKILL.md).
-A negative conclusion needs exact evidence: a checked counterexample,
-contradiction, or invalid inference. An unsuccessful search reports where it
-looked and nothing stronger.
+Report only defects you can substantiate.
 
-Default to chat. A nested run examines the supplied candidate digest read-only.
-For authorized writable work, read the
-[research-memory rules](../research-mathematics/references/research-memory.md)
-and act as sole writer.
+## Identify what would fail
 
-## 1. Fix the target and its negation
+Separate the literal claim from the intended meaning and any repair. Check
+that the objects are defined. Derive the exact negation of each claim under
+attack, tracking quantifier scope, dependencies and domains. A unique
+existence claim can fail through nonexistence or through distinct solutions.
 
-Separate definitions, assumptions, lemmas, principal claims, and consequences.
-Type-check the objects and write the exact logical negation of every principal
-claim under attack. Keep literal wording distinct from intended meaning. A
-repaired definition, added assumption, restricted domain, or changed quantifier
-creates a new target.
+Choose an attack suited to the claim or a vulnerable inference. A useful
+test puts the suspected failure mechanism under pressure. A simpler witness
+is valuable when it clarifies the result. Minimality needs its own proof.
 
-Begin attacking only when the claim has a precise statement, a known place in
-the argument, and an exact negation.
-
-## 2. Let the logical form choose the attack
-
-A universal assertion asks for one object satisfying the hypotheses and
-violating the conclusion. Uniqueness asks for two admissible objects that the
-claim identifies incorrectly. An implication asks for its hypotheses together
-with the failure of its conclusion; an equivalence can fail in either
-direction. An existence theorem instead calls for an obstruction or a proof
-that no admissible object can exist.
-
-Search first in the smallest setting that still carries the proposed
-mechanism. Zero or constant objects, low dimensions, diagonal or finite models,
-boundary regularity, a scaling limit, or loss of compactness are useful only
-when they stress a specific inference. Let the mathematics of the claim choose
-the family.
-
-When material computation is needed, read
+For material computational searches, follow
 [computational-checking.md](../research-mathematics/references/computational-checking.md)
-and use `falsify`. Record the encoded proposition, candidate family, budget,
-and stopping point. A computational candidate becomes a counterexample only
-after every hypothesis and the failed conclusion have been checked exactly.
+in `falsify` mode. Record the encoded proposition, candidate family, budget
+and stopping point. Verify any witness directly and exactly.
 
-Continue until every important claim has received an attack suited to its
-logical and mathematical form, or the main unsearched territory is explicit.
+## Inspect the argument
 
-## 3. Inspect the proof and the encoding separately
+Trace each essential inference in scope, including imported assumptions and
+any hidden shift of domain, quantifier or uniformity. Identify the first
+unsupported step and what it would require. A difficult or opaque step alone
+is insufficient evidence of error.
 
-Locate the earliest unsupported inference. Check changes of domain or
-quantifier, well-posedness, circularity, operation interchanges, exceptional
-sets, topology, uniform constants, imported hypotheses, finite-dimensional
-reasoning used in an infinite-dimensional setting, and conclusions stronger
-than the lemmas support. A renamed or hidden central obligation remains an open
-obligation. Opacity is a reason to inspect a step, not evidence that it is
-false.
+Check a formal or executable encoding separately. Does it express the intended
+claim, and does the checker establish what the argument needs?
 
-An executable encoding is a third object beside the theorem and its proof.
-Check whether it represents the intended statement and whether its output
-establishes the proposition claimed for it.
+## Report the finding
 
-Keep four outcomes distinct: the theorem is false, this proof fails, the
-encoding fails to represent or establish the theorem, or no defect was found in
-the tested scope. Record systematic questions about weaker assumptions for
-`$audit-assumptions`; a nested run does not launch it.
+Distinguish outcomes, including cases where more than one applies.
 
-## 4. Check and simplify the finding
+- **The theorem is false.** Use `REFUTED` only with a proof of the negation
+  or a counterexample verifying every hypothesis and the failed conclusion.
+- **The proof fails.** Identify the invalid inference or missing obligation.
+- **The encoding fails.** Exhibit the mismatch or unsupported conclusion.
+- **No defect found in the tested scope.** Summarize the strongest tests and
+  material gaps in coverage.
 
-A counterexample must define the object, verify every hypothesis, and show
-that the conclusion fails. Identify the first claim it defeats and separate
-the checked argument from the heuristic that suggested it. Simplify the example
-when a smaller one makes the true boundary easier to understand.
+A failed proof or encoding alone leaves the theorem open. If the claim
+survives the attacks, report `NOT FALSIFIED IN SCOPE` and what remains
+untested. Give any proposed correction its own statement and proof obligations.
 
-If a natural correction becomes visible, state it as a new claim and name what
-would still need proof. A broken proof or encoding does not by itself repair or
-settle the theorem.
+## Review and files
 
-## Write the result
+Default to chat. Only for nested review, work read-only on the supplied
+candidate and return its `candidate_digest` and a `requested_assumption_audits`
+list (possibly empty) to the coordinator. Do not launch another review.
+Standalone work may recommend `$audit-assumptions` for a
+systematic weakening or `$research-mathematics` to investigate a repair.
 
-Lead with the mathematical outcome. For a false claim, present the smallest
-clear counterexample or contradiction and the boundary it reveals. For a proof
-or encoding failure, identify the first bad step and explain why the theorem
-remains unresolved. If no attack succeeds, summarize the strongest tests and
-the important territory left open.
-
-For nested work, append the internal fields `candidate_digest` and
-`requested_assumption_audits`, even when empty, outside the mathematical
-narrative. Standalone work may recommend `$audit-assumptions` for systematic
-weakening or `$research-mathematics` for a corrected claim.
-
-Only a checked counterexample or contradiction proves `REFUTED`. A broken
-proof leaves the theorem unresolved unless other evidence settles it, and a
-broken encoding settles only the implementation. Otherwise report
-`NOT FALSIFIED IN SCOPE`, state what was tested, and name the main remaining
-ways the claim could fail.
-
-For writable work, place checked counterexamples and accepted boundaries where
-they clarify the mathematics. Keep reusable obstructions, unfinished search
-directions, and review bookkeeping in memory. Finish when every reported
-counterexample and proof defect is checked and the limits of the search are
-clear.
+For authorized writable work, follow the
+[research-memory rules](../research-mathematics/references/research-memory.md)
+as sole writer. Place checked counterexamples and validity limits beside the
+claims they clarify.

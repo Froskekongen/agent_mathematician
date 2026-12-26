@@ -1,7 +1,7 @@
 interface:
   display_name: "Consolidate Math Documents"
-  short_description: "Unify mathematical accounts and retire sources"
-  default_prompt: "Use $consolidate-math-documents to reconcile these documents into one coherent mathematical account and safely retire the exact source pairs."
+  short_description: "Reconcile mathematical accounts and preserve provenance"
+  default_prompt: "Use $consolidate-math-documents to reconcile these documents into one coherent mathematical account."
 
 policy:
   allow_implicit_invocation: false

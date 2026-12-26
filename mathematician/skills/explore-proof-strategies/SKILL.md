@@ -1,76 +1,46 @@
 ---
 name: explore-proof-strategies
-description: Explore different proof ideas, explaining what makes each promising, where its main difficulty lies, and what to try next.
+description: Compare proof ideas, their main difficulties and useful next steps.
 disable-model-invocation: true
 ---
 
 # Explore Proof Strategies
 
-*Primary goal:* Explore several *different* routes towards a proof for a claim.
-Follow the
+Compare ways to establish the exact claim. Follow
 [shared mathematical integrity](../mathematical-integrity/SKILL.md).
-The intention is not to certify a proof, but find several plausible directions
-and mechanisms that may lead to a full proof.
+Keep variants separate. If the intended objects or claim are unsettled,
+suggest `$formalize-concepts` or `$explore-mathematical-structure` as appropriate.
 
-Default to chat. For authorized writable work, read the shared
-[research-memory rules](../research-mathematics/references/research-memory.md).
-A nested scout remains read-only and works against the supplied target version.
+## What changes between approaches?
 
-## 1. Fix the claim and look at revealing cases
+Seek genuinely different mechanisms even when a short proof is apparent.
+If the leading ideas rely on the same insight, explain the connection and
+look for an approach that avoids it. Include a route when it adds insight,
+changes the assumptions needed or offers a different way past the obstacle.
 
-State the exact claim and keep nearby variants separate. If the objects or
-intended statement are still unsettled, recommend `$formalize-concepts` or
-`$explore-mathematical-structure` before choosing a proof strategy.
+Explain why each promising route fits the hypotheses and where the difficulty
+lies. When changing representations, show how the result transfers back.
+Test each critical inference where feasible. Identify what a failed test
+rules out. If only one approach survives scrutiny, explain why.
 
-Work through small, boundary, or nearly failing cases. Use them to see which
-hypotheses are active, what mechanism might force a conclusion, and which
-ideas already point in the wrong direction. An unsuccessful counterexample
-search reports only what was searched.
+For material experiments, follow
+[computational-checking.md](../research-mathematics/references/computational-checking.md).
+Distinguish evidence for a strategy from evidence for the claim itself.
 
-## 2. Develop genuinely different mechanisms
+## What would advance the proof?
 
-Explain why each approach fits the mathematical structure of the problem.
-Develop routes with different central ideas, such as an intermediate
-statement to establish, a useful representation, or a reduction that makes
-the conclusion accessible.
+Give a mathematical comparison. Explain the tradeoffs or the reason to
+prefer one approach. Identify the main open step for each viable route
+and how to make progress on it.
 
-When an idea comes from another field, identify the translated objects and the
-structure preserved by the translation. Explain how the desired conclusion
-returns to the original setting and where the correspondence may break.
+For a proof handoff, preserve the exact claim and assumptions, key dependencies,
+imports, tests and unresolved checks. An end-to-end argument found here is
+an unverified candidate. Mark it internally as
+`CANDIDATE FULL PROOF — NOT CERTIFIED` and state what still needs checking.
 
-## 3. Test the mechanism and expose the crux
+## Files
 
-Give each serious route one cheap test chosen for its proposed mechanism. A
-candidate invariant should survive a revealing example; a reduction should
-preserve the needed hypotheses; a proposed lemma should be checked at the
-boundary where it is least plausible.
-
-When computational experiments could change the choice, read
-[computational-checking.md](../research-mathematics/references/computational-checking.md)
-and use `discover` or `falsify`. State the proposition encoded, the cases
-checked, and the limit of the result.
-
-Develop the leading routes into a lemma spine. Suggest a next step that could
-advance that route toward a proof. Explore the alternatives far
-enough to show how their main ideas and central difficulties differ.
-
-If an end-to-end argument appears, record the exact theorem, assumptions,
-imports, fragile steps, and missing verification in the internal handoff under
-`CANDIDATE FULL PROOF — NOT CERTIFIED`. Mark every part that still needs a
-mathematical check, source match, adversarial challenge, or independent
-verification.
-
-## 4. Prepare the proof handoff
-
-For each leading route, record the exact claim, guiding mechanism, lemma spine,
-assumptions, imported results, tests already made, known failure points, crux,
-and best next step. In reader-facing prose, name the missing lemma, estimate,
-construction, reduction, or check.
-
-## Write the result
-
-Write a mathematical comparison of the routes. Explain what makes each route
-promising, illustrate its central idea, and describe its main difficulty.
-Where one route seems more promising, explain why; otherwise make the tradeoffs clear.
-
-For writable work keep bookkeeping internal.
+Default to chat. For authorized writable work or history retrieval, follow
+the [research-memory rules](../research-mathematics/references/research-memory.md).
+Keep bookkeeping internal. A nested scout reads only the supplied target
+version and returns findings without editing.

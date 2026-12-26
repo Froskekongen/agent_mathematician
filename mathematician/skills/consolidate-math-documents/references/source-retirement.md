@@ -1,6 +1,6 @@
 # Source Retirement
 
-Use this protocol only for an authorized writable consolidation. Sources stay
+Use this protocol only when source retirement is authorized. Sources stay
 immutable until the target closes. Retirement then removes the exact old
 Markdown files and explicitly located companions while Git retains their last
 committed bytes.

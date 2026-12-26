@@ -1,7 +1,7 @@
 interface:
   display_name: "Research Mathematics"
-  short_description: "Resolve a substantial mathematical claim"
-  default_prompt: "Use $research-mathematics to prove, refute, repair, or locate the exact open step in this claim."
+  short_description: "Investigate a question or resolve a claim"
+  default_prompt: "Use $research-mathematics to investigate this mathematical problem."
 
 policy:
   allow_implicit_invocation: false

@@ -1,117 +1,95 @@
 # Research Claim Resolution
 
-Read this chain completely only when `research-mathematics` attempts to resolve
-a substantial claim:
+Use these criteria to judge a research result under
+[shared mathematical integrity](../../mathematical-integrity/SKILL.md).
 
-```text
-TARGET -> EVIDENCE -> CHALLENGE -> VERIFY -> STATUS
-```
+## Target and evidence
 
-This is the research completion process, not a suite-wide cadence. It applies
-the [shared mathematical integrity](../../mathematical-integrity/SKILL.md) while
-closing a proof, refutation, or exact unresolved boundary. An exact
-counterexample, a precise gap, or an unresolved result is a successful rigorous
-outcome when reported at its warranted status.
+Fix the literal claim, intended interpretation, typed objects, domains,
+quantifiers, definitions, hypotheses and permitted axioms. Check well-posedness
+and possible vacuity. Account for ambient structure, boundary conditions and
+modes of convergence when relevant. A repair or restriction is a separate
+target. Recheck all affected dependencies.
 
-## TARGET
+Trace the argument back to definitions, proved steps and imports. Check each
+essential inference under its actual hypotheses and scope. Watch for circular
+reasoning, nonuniform bounds, exceptional cases and unjustified interchanges.
+Moving the central difficulty into a lemma leaves it open.
 
-Freeze the object being judged before trying to prove it. Record:
+For each essential import, obtain the exact statement from an authoritative
+source and match its hypotheses and conventions. When attribution or novelty
+matters, search primary literature for equivalent formulations and report
+coverage. An unsuccessful search leaves novelty open.
 
-- the literal claim and intended interpretation;
-- typed objects and maps, domains, codomains, and quantifiers;
-- regularity, dimension, ambient structures, topology, measure, boundary data,
-  convergence mode, and deterministic or stochastic meaning when relevant;
-- conditions needed merely for expressions and objects to exist;
-- atomic assumptions, permitted axioms, and representative non-vacuous cases;
-  and
-- a content digest for any candidate sent to another context.
+Separate deductions from conjectural support. For material computations,
+apply [computational-checking.md](computational-checking.md) to the actual
+proposition and coverage.
 
-Distinguish a repaired or restricted theorem from the submitted theorem. A
-material change to a definition, domain, hypothesis, conclusion, or quantifier
-creates a new target and invalidates downstream challenge and verification.
+If there is no candidate to review, report the evidence, precise open
+obligations and warranted status below. Otherwise apply the following
+checks to the actual candidate.
 
-## EVIDENCE
+Challenge the target and each essential inference. Distinguish a refutation
+from a defective proof, an encoding error or a search that found no defect.
+Separate conditions needed for meaning, for this proof and for the theorem.
 
-Type and scope every contribution: direct proof, imported theorem, exact
-enumeration, numerical experiment, executable certificate, checked witness,
-or heuristic. Observed patterns and failure to refute are not proofs.
+## Challenge the unchanged candidate
 
-For a proof, use a dependency graph from definitions through lemmas to the
-target. At each node check well-posedness, available hypotheses, conclusion
-strength, circularity, topology, exceptional sets, uniformity, interchanges of
-operations, and finite- versus infinite-dimensional scope. A helper that
-renames the central difficulty remains open.
+Bundle the exact claim, argument, assumptions, sources, axioms and artifacts
+under one content digest. Dispatch two fresh, mutually isolated, read-only
+contexts on that candidate, digest, and no peer report. The first prompt
+invokes `$destroy-theory`. The second invokes `$audit-assumptions`.
 
-For an imported result, obtain the exact statement from an authoritative
-source and map every hypothesis and convention. Source resemblance does not
-establish applicability; failure to find prior work does not establish novelty.
+Reject a report with a mismatched `candidate_digest`. Deduplicate
+`requested_attacks` and `requested_assumption_audits`. Allow at most one
+fresh call to each worker for all unseen requests of its type. Record further
+requests as open. The coordinator routes review work and integrates or repairs
+findings as sole writer. Specialists only review.
 
-For material computation or executable checking, follow
-[computational-checking.md](computational-checking.md). Computation proves only
-the faithfully encoded proposition over its demonstrated coverage.
+Both reports must cover the same version. Resolve material findings or identify
+them as open. If isolation is unavailable, report the missing review.
 
-## CHALLENGE
+## Verify the central argument independently
 
-Attack the literal target and each load-bearing proof node. Adapt tests to the
-mathematics: small and degenerate objects, boundary parameters, rescaling and
-symmetry, loss of regularity or compactness, noncommutativity, nonuniformity,
-and finite-to-infinite transitions are common starting points.
+Use a fresh verifier. If requesting an independent derivation, send the
+exact question alone first and record the result before revealing the proof.
+In all cases, give the verifier the unchanged candidate and digest without
+persuasive commentary. Have it check the submitted argument against all four
+verification criteria and reconcile any differences with its own derivation.
+A material repair requires a new digest, both reviews and fresh verification.
 
-A counterexample certificate defines the object, verifies every hypothesis,
-and proves the conclusion fails. Keep these outcomes distinct:
+Have the fresh verifier check that
 
-- target defeated;
-- proof defeated while the theorem remains open;
-- encoding or implementation defeated; and
-- not falsified within the reported scope.
+1. the statement answers the intended question,
+2. any formal or executable specification represents that statement,
+3. the proof or checker establishes exactly the stated result, and
+4. the full argument has no placeholder, circularity, hidden premise or
+   unapproved axiom.
 
-For assumptions, distinguish well-posedness, use by the present proof, theorem
-necessity, and the evidence for each. Proof use alone does not establish
-necessity.
+Require an independent check of the crux, such as a fresh reconstruction or
+an audited checker. For essential computation, verify the witness or certificate
+or independently replay the check. A fresh same-model assessment can share the
+original error. Record what was independently checked and resolve discrepancies
+against the frozen version.
 
-## VERIFY
+## Status
 
-Verify the unchanged target in a fresh context. Check four separate
-obligations:
+Assign one status to the submitted claim. Assess any repair separately.
+Distinguish a missing review from a mathematical gap. Explain the decisive
+idea and any open step. Keep review limitations brief and digests and
+routing details internal unless requested.
 
-1. the informal statement represents the intended question;
-2. any executable or formal specification faithfully represents that
-   statement;
-3. the proof or checker establishes exactly the frozen specification; and
-4. the complete dependency closure contains no placeholder, hidden premise,
-   unsafe axiom, circularity, or silently changed target.
+- `PROVED` requires a complete proof, faithful statement and encoding, matched
+  imports, both isolated reviews and fresh verification of the central argument
+  on the unchanged candidate, with all material findings resolved.
+- `REFUTED` requires a checked counterexample or a proof of the negation.
+- `INCOMPLETE` identifies a specific open obligation in a proposed proof or
+  its required verification. Say which check or inference remains.
+- `CONJECTURAL` indicates supporting evidence without a closing argument.
+- `UNRESOLVED` applies when the work warrants none of the above.
 
-Useful verification includes a second proof, a fresh derivation of the crux,
-an alternative characterization, independent dependency reconstruction, an
-audited executable checker, or a qualified human review. A fresh same-model
-critic is valuable but correlated; describe it honestly. A material repair
-requires renewed challenge and verification.
-
-## STATUS
-
-Use exactly one truth status:
-
-- `PROVED`: the complete target is closed and the current challenge and fresh
-  verification pass;
-- `INCOMPLETE`: a proof architecture has a precise open obligation;
-- `CONJECTURAL`: scoped evidence exists without a closing proof;
-- `REFUTED`: a certified counterexample or contradiction defeats the target; or
-- `UNRESOLVED`: available work determines neither truth nor falsity.
-
-Workflow disposition such as active, parked, rejected, or integrated is
-orthogonal to truth status. Support tags such as `exact-arithmetic`,
-`exhaustive-on-scope`, `certificate-checked`, `checker-audited`,
-`independently-replayed`, `statement-fidelity-audited`, or
-`literature-audited` record how a status is supported; they never replace it.
-
-For research-level or AI-assisted work, report logical validity, statement
-fidelity, novelty or significance, provenance or autonomy, and readable
-reconstruction separately. Record material sources, tools and versions, human
-hints or edits, attempts and selection, budgets, failures, abstentions, and the
-scope of independent review.
-
-Before `PROVED`, require one unchanged target to pass the complete chain:
-every dependency closes, every material challenge finding is dispositioned,
-external results are mapped exactly, statement fidelity is checked, and a
-fresh verifier covers the central argument. Otherwise select the strongest
-honest lower status and name the exact remaining obligation.
+Keep mathematical status separate from workflow disposition. Report validity,
+statement fidelity, novelty or significance, provenance or autonomy and readable
+reconstruction separately where relevant. Retain a concise technical record of
+material sources, tools and versions, human hints or edits, attempts and
+selection, budgets, failures, abstentions and scope of review.

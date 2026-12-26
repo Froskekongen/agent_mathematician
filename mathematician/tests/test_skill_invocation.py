@@ -11,6 +11,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SKILLS = REPO_ROOT / "mathematician" / "skills"
+RESOLUTION = SKILLS / "research-mathematics" / "references" / "claim-resolution.md"
 EXPECTED_SKILLS = {
     "audit-assumptions",
     "consolidate-math-documents",
@@ -54,9 +55,25 @@ class SkillInvocationTest(unittest.TestCase):
 
     def test_every_named_handoff_resolves(self) -> None:
         skills = self.skill_texts()
-        for caller, text in skills.items():
+        for path in SKILLS.rglob("*.md"):
+            text = path.read_text(encoding="utf-8")
             for callee in SKILL_REFERENCE.findall(text):
-                self.assertIn(callee, skills, f"{caller} names missing skill {callee}")
+                self.assertIn(callee, skills, f"{path} names missing skill {callee}")
+
+    def test_relative_links_resolve_in_installed_suite(self) -> None:
+        installer = runpy.run_path(str(REPO_ROOT / "mathematician" / "install_skills.py"))
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "skills"
+            with redirect_stdout(io.StringIO()):
+                installer["install"](SKILLS, root, dry_run=False)
+            for path in root.rglob("*.md"):
+                text = path.read_text(encoding="utf-8")
+                for link in re.findall(r"\]\(([^)]+)\)", text):
+                    if link.startswith(("http://", "https://", "#")):
+                        continue
+                    target = (path.parent / link.split("#")[0]).resolve()
+                    self.assertTrue(target.is_relative_to(root.resolve()), link)
+                    self.assertTrue(target.is_file(), f"{path} links to missing {link}")
 
     def test_review_workers_and_integrity_are_implicitly_available(self) -> None:
         actual: set[str] = set()
@@ -87,12 +104,26 @@ class SkillInvocationTest(unittest.TestCase):
                 actual.add(name)
         self.assertEqual(actual, IMPLICIT_SKILLS)
 
-    def test_research_invokes_both_cold_review_workers(self) -> None:
-        skills = self.skill_texts()
-        research = skills["research-mathematics"]
-        challenge_start = research.index("## 4.")
-        challenge_end = research.index("## 5.", challenge_start)
-        challenge = research[challenge_start:challenge_end]
+    def test_research_keeps_review_out_of_the_exploration_prompt(self) -> None:
+        research = self.skill_texts()["research-mathematics"]
+        interface = SKILLS / "research-mathematics" / "agents" / "openai.yaml"
+        prompt = next(
+            line for line in interface.read_text(encoding="utf-8").splitlines()
+            if "default_prompt:" in line
+        )
+        self.assertIn("$research-mathematics", prompt)
+        self.assertRegex(prompt.lower(), r"investigat|explor|open[- ]ended")
+        sections = re.split(r"^## ", research, flags=re.MULTILINE)
+        self.assertIn("exploration", sections[0])
+        self.assertNotIn("claim-resolution.md", sections[0])
+        review, = (s for s in sections[1:] if "](references/claim-resolution.md)" in s)
+        self.assertRegex(review.lower(), r"settle|resolv|adjudicat")
+        self.assertIn("incomplete", review)
+        for token in ("$destroy-theory", "$audit-assumptions", "candidate_digest", "PROVED"):
+            self.assertNotIn(token, research)
+
+    def test_claim_resolution_invokes_both_cold_review_workers(self) -> None:
+        challenge = RESOLUTION.read_text(encoding="utf-8")
         normalized = " ".join(challenge.split()).lower()
         self.assertIn("dispatch two fresh, mutually isolated", normalized)
         self.assertIn("the first prompt invokes `$destroy-theory`", normalized)
@@ -112,9 +143,33 @@ class SkillInvocationTest(unittest.TestCase):
             r"[^.;]{0,80}|\broute(?:s)?\b[^.;]{0,80}\bto\s+)"
             r"`\$(audit-assumptions|destroy-theory)`"
         )
-        for caller, text in skills.items():
-            if caller != "research-mathematics":
-                self.assertIsNone(automatic.search(" ".join(text.split())), caller)
+        for path in SKILLS.rglob("*.md"):
+            if path != RESOLUTION:
+                text = path.read_text(encoding="utf-8")
+                self.assertIsNone(automatic.search(" ".join(text.split())), path)
+
+    def test_proved_requires_review_and_verification_on_the_same_version(self) -> None:
+        text = RESOLUTION.read_text(encoding="utf-8")
+        statuses = dict(
+            re.findall(r"^- `([A-Z]+)` (.*(?:\n  .*)*)", text, re.MULTILINE)
+        )
+        self.assertEqual(
+            set(statuses),
+            {"PROVED", "REFUTED", "INCOMPLETE", "CONJECTURAL", "UNRESOLVED"},
+        )
+        proved = " ".join(statuses["PROVED"].split())
+        for condition in (
+            "complete proof",
+            "both isolated reviews",
+            "fresh verification",
+            "unchanged candidate",
+            "material findings resolved",
+        ):
+            self.assertIn(condition, proved)
+        self.assertRegex(
+            " ".join(text.split()),
+            r"material repair.{0,50}new digest.{0,50}both reviews.{0,50}fresh verification",
+        )
 
     def assert_shared_integrity_links(self, root: Path) -> None:
         integrity_path = root / "mathematical-integrity" / "SKILL.md"
@@ -139,13 +194,7 @@ class SkillInvocationTest(unittest.TestCase):
     def test_integrity_is_shared_and_claim_resolution_is_research_only(self) -> None:
         skills = self.skill_texts()
         self.assert_shared_integrity_links(SKILLS)
-        resolution_path = (
-            SKILLS
-            / "research-mathematics"
-            / "references"
-            / "claim-resolution.md"
-        )
-        self.assertTrue(resolution_path.is_file())
+        self.assertTrue(RESOLUTION.is_file())
         self.assertFalse(
             (SKILLS / "research-mathematics" / "references" / "rigor.md").exists()
         )
@@ -224,6 +273,7 @@ class SkillInvocationTest(unittest.TestCase):
             protocol_path.resolve(),
             {(explain_path.parent / target).resolve() for target in targets},
         )
+
     def test_proof_exposition_has_distinct_scope_and_memory_ownership(self) -> None:
         exposition = " ".join(
             self.skill_texts()["write-proof-exposition"].split()
@@ -258,7 +308,13 @@ class SkillInvocationTest(unittest.TestCase):
             for name, text in self.skill_texts().items()
         }
         for name in ("explore-mathematical-structure", "explore-proof-strategies"):
-            self.assertIn("proof handoff", skills[name])
+            # The handoff can be ordinary prose. Check its content, not its heading.
+            text = skills[name]
+            self.assertIn("exact claim", text, name)
+            self.assertIn("assumptions", text, name)
+            self.assertRegex(text, r"\b(evidence|tests|cases checked)\b", name)
+            self.assertRegex(text, r"\b(open step|crux|missing lemma)\b", name)
+            self.assertRegex(text, r"unverified candidate|not certified", name)
         self.assertRegex(skills["explain-mathematics"], r"proof.{0,20}optional")
 
         audit = skills["audit-assumptions"]
