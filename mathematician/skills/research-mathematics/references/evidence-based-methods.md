@@ -1,6 +1,6 @@
 # Maintainer Evidence Rationale
 
-Audited on **2026-08-30**. Claims about current capability below use work first public in 2026; older work appears only as methodological foundations.
+Original audit **2026-08-30**. Search and verification update **2026-12-26**.
 
 This file preserves the literature behind the suite's design and evaluation.
 It is maintainer rationale, not a runtime reference routed from public skills.
@@ -12,15 +12,40 @@ establish general reliability.
 ## Operational conclusions
 
 1. **Separate five evidence axes:** logical validity, statement fidelity, novelty or significance, provenance or autonomy, and readable reconstruction.
-2. **Freeze and test the target:** record literal source, intended meaning, definitions, fixed and evolvable variables, permitted assumptions or axioms, and representative positive, negative, and non-vacuous examples. Diff and re-audit every change; test formal definitions with sanity lemmas.
-3. **Refute cheaply before proving expensively:** try substitutions, small models, hypothesis deletion, exact computation, and construction families. Certify the instantiated negation when practical. A failed bounded search means only `not falsified within scope`.
-4. **Start with a minimal generator--verifier--reviser loop:** escalate to parallel, population, or evolutionary search only after a recorded bottleneck. Track the proof DAG, assumptions, sources, failures, checker errors, denominator, selection rule, budget, and stopping condition.
+2. **Freeze the target for judgment.** Check the literal source, intended meaning, definitions, assumptions, axioms and possible vacuity. Test formal definitions with sanity lemmas. Recheck dependencies after a change.
+3. **Choose tests for their information value.** Cheap refutation can save effort when a failure mechanism is plausible. A failed bounded search leaves the rest open.
+4. **Let the search adapt.** An obstruction can discredit a proposed reduction without settling the original question. Reconsider earlier choices when needed. Record consequential failed attempts and the budget.
 5. **Verify distinct obligations:** the informal claim matches the intended question; the formal specification matches that claim; the proof establishes that specification; and the full dependency closure contains no placeholder, unsafe axiom, hidden premise, or renamed central obligation.
 6. **Use fresh verification:** withhold the proposer's narrative when possible. A same-model critic filters errors but is correlated evidence; high-stakes work needs a second derivation, trusted checker, different model, human specialist, or equivalent independent check.
 7. **Audit literature independently:** search exact claims, equivalent formulations, constructions, and proof motifs; verify primary sources and report coverage. Failure to find prior art leaves novelty unresolved.
 8. **Reconstruct the mechanism for humans:** map key lemmas and imported results from a certificate to the mathematical crux, then compare the rewrite with the checked artifact.
 
 Evidence profiles are complementary. Independent or peer-reviewed work strengthens external validity and semantic review; certificates strongly support an encoding's logical validity; expert-author cases can provide specialist semantics but remain correlated; institutional reports are useful leads, especially with runnable artifacts, while unsupported axes stay provisional.
+
+## What changed in December 2026
+
+- **Preserve room to replan.** In the [Maestro ablation, §4.4](https://arxiv.org/html/2610.25920v2#S4.SS4),
+  the plain agent, recursive decomposition and adaptive coordination proved
+  70, 72 and 84 FATE-X problems with GPT-5.6 Sol. On Claude Fable 5 the
+  counts were 77, 76 and 91. This is a Lean system comparison. It motivates
+  revisiting a bad reduction without requiring a particular proof plan.
+- **Keep useful structure.** [First Proof, third batch](https://1stproof.org/third-batch-press-release.html)
+  reports 9/10 correct for ProofCouncil and 7/10 for its base model, with
+  adequate citations in only 7 and 4 responses, respectively. Costs differed
+  sharply ($1,888 and $36 across the batch). This supports checking sources
+  and evaluating overhead separately. It cannot isolate the benefit of a
+  particular reviewer or prompt.
+- **Leave the search budget flexible.** [Epoch AI's December 16 study](https://epoch.ai/publications/inference-scaling-research-mathematics)
+  compared equal-cost strategies on 68 formalized Erdős problems. Long runs
+  and communicating teams kept gaining after independent retries leveled off.
+  This is evidence against a universal retry recipe. It says little about
+  optimal team size in ordinary chat.
+- **Measure actual methods.** [Mondshine et al.](https://arxiv.org/abs/2612.33618)
+  distinguish strategy diversity from correctness across ten models. Their
+  comparison concerns training. It cannot establish a prompt effect here.
+  [SkillsBench, Appendix F](https://arxiv.org/html/2602.12670v4#A6) reports
+  cases where procedures displaced a better native approach. Its length
+  groups cover different tasks, so they do not give a word limit for math.
 
 ## Integrity, discovery, and understanding foundations
 
@@ -84,7 +109,7 @@ a breakpoint, not a redundant demand to re-prove the theorem.
 
 ### Formal search and statement fidelity
 
-- [AlphaProof Nexus](https://arxiv.org/abs/2605.22763) reports public Lean certificates for 9 of 353 formalized open Erdős problems and 44 of 492 OEIS conjectures, sometimes co-searching constructions and proofs. A simpler language-model-plus-Lean agent later solved all nine selected Erdős targets, while evolutionary search was cheaper on some hard cases. The evidence supports compiler feedback, checkpointed lessons, joint parameter/proof search, and escalation only after a simple loop stalls; low solve rates, formalizability selection, variance, and cost remain material.
+- [AlphaProof Nexus](https://arxiv.org/abs/2605.22763) reports public Lean certificates for 9 of 353 formalized open Erdős problems and 44 of 492 OEIS conjectures, sometimes co-searching constructions and proofs. A simpler language-model-plus-Lean agent later solved all nine selected Erdős targets, while evolutionary search was cheaper on some hard cases. The evidence supports compiler feedback, checkpointed lessons and joint parameter/proof search. Low solve rates, formalizability selection, variance and cost remain material.
 
 - [Formal Conjectures](https://arxiv.org/abs/2605.13171) contains 2,615 Lean statements and reports 291 corrected misformalizations; 48% involved misrepresentation and 35% semantic errors. Its manual fidelity audits, definition tests, and API sanity lemmas show that statement fidelity is a separate theorem obligation.
 

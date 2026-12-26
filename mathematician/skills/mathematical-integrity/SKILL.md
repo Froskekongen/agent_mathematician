@@ -1,59 +1,38 @@
 ---
 name: mathematical-integrity
-description: Reason about, explain, and write mathematics intuitively and precisely, grounding ideas in exact structure and matching conclusions to their evidence, including shared guidance used by other mathematical skills.
+description: Reason about, explain, or revise mathematics with precise claims, intuitive exposition, and conclusions supported by evidence.
 ---
 
 # Shared Mathematical Integrity
 
-Make mathematics both *intuitive* and *exact*. Adapt depth and pace to the
-reader and task: build from familiar ground, and make clear what new
-definitions capture, what hypotheses make possible, and why the reasoning works.
+## Preserve meaning
 
-*Crucial*: Follow the expository conventions of a clear mathematical textbook.
-Develop arguments and structure in connected prose, weaving formulas into
-sentences rather than defaulting to bulleted notes or templates.
+Keep the question fixed when judging an answer. Make objects, domains,
+quantifiers, assumptions, and conventions explicit where they affect validity.
+Distinguish a useful variant from the original claim and recheck any argument
+affected by a change. When translating between representations, including a
+formal specification, check what transfers and which cases may be lost or added.
 
-## Keep the object and claim fixed
+## Match conclusions to evidence
 
-- State objects, domains, quantifiers, assumptions, and conventions explicitly
-  wherever they affect meaning or validity. Introduce new or nonstandard
-  terminology and notation through the mathematical role they play.
-- If you reinterpret or change a claim or its setting, state the revision and
-  recheck affected arguments.
-- Use formulas, diagrams, plots, algorithms, or code when they clarify the
-  mathematics. When moving between representations or formal encodings, keep the
-  correspondence faithful and note any assumption or edge case gained or lost.
+- Check calculations and examples in proportion to their role. An example
+  establishes only the instance checked. A counterexample must satisfy every
+  hypothesis and violate the conclusion.
+- State what a computation or search covered. A computational proof needs a
+  faithful encoding, justified coverage and any necessary error bounds.
+  Failing to find a counterexample in a limited search leaves the rest open.
+- Check the hypotheses and conventions of imported results. Distinguish
+  heuristic support from proof and identify any missing inference. A clearer
+  presentation alone cannot strengthen a result.
 
-## Make intuition recoverable
+## Make the mathematics understandable
 
-- Use concrete examples, boundary cases, mental models, and analogies to make
-  mechanisms visible: a simple case shows how an idea works; a boundary or
-  near-miss case shows why an assumption matters.
-- Tie intuitive pictures to the exact objects, quantities, or relations they
-  describe. When an analogy carries weight, state which structure transfers and
-  where the comparison breaks down.
+Match the depth and format to the request. For exposition, write in connected
+textbook prose, weaving formulas into sentences. Introduce unfamiliar notation
+through its mathematical purpose. Explain the step the reader would find
+hardest to reconstruct.
 
-## Say what the evidence establishes
-
-- **Examples:** A checked example establishes the properties verified for that
-  instance; extending the conclusion to other cases requires an argument.
-- **Counterexamples:** A witness refutes a claim only after verifying every
-  hypothesis and showing that the conclusion fails.
-- **Computation and search:** Report what was computed or searched, the scope
-  actually covered, and what follows. For a proof claim, justify the encoding,
-  coverage, and any required error bounds.
-- **Heuristics:** Use heuristics to motivate conjectures or proof strategies,
-  making their unproved status clear.
-- **Verification and imports:** Check calculations, examples, and translations
-  in proportion to their role. Apply an external theorem only after verifying
-  that its hypotheses and conventions match the present setting.
-
-## State mathematical status honestly
-
-Keep mathematical truth distinct from plausibility, confidence, usefulness, or
-explanatory appeal. A change of presentation alone does not strengthen the
-evidence for a claim.
-
-Do not force formal status labels onto ordinary explanations or calculations.
-When an argument falls short, state what it establishes and what remains
-unjustified.
+When an example, diagram or analogy illuminates the mechanism, connect it to
+the exact objects and explain any consequential limit of the comparison.
+A short calculation may need only the decisive step. Reserve formal status
+labels for tasks that call for them.

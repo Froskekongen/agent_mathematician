@@ -46,15 +46,17 @@ $research-mathematics Prove or refute this claim: ...
 $explain-mathematics Explain this proof to a graduate student: ...
 ```
 
-`mathematical-integrity` can also be selected automatically for matching tasks.
-It works independently in conversation or on ordinary documents, without the
-research-memory or proof-resolution workflow. Its folder can be installed on
-its own; the suite installer above installs all ten skills.
+Choose the skill that fits the question. For a direct mathematical answer,
+`mathematical-integrity` works on its own without research files or a review
+workflow. Its folder can be installed alone. The suite installer includes all
+ten skills. Only `mathematical-integrity`, `destroy-theory` and
+`audit-assumptions` are configured for automatic selection.
 
-Each skill can be used on its own. For end-to-end work, a typical sequence is
-`formalize-concepts` → `explore-mathematical-structure` →
-`explore-proof-strategies` → `research-mathematics` →
-`write-proof-exposition`; skip any stage you do not need.
+Use `explore-proof-strategies` when you want a comparison. You can go straight
+to `research-mathematics` for a substantial claim. It leaves the choice of
+method open. The label `PROVED` requires two isolated reviews and a fresh
+verification of the same candidate. If these are unavailable, the answer
+should distinguish missing review from a gap in the mathematics.
 
 ## Citation
 

@@ -1,7 +1,7 @@
 interface:
   display_name: "Explore Mathematical Structure"
-  short_description: "Compare viewpoints with revealing examples"
-  default_prompt: "Use $explore-mathematical-structure to compare mathematical viewpoints, test them on small examples, and identify the most promising direction."
+  short_description: "Compare mathematical viewpoints and connections"
+  default_prompt: "Use $explore-mathematical-structure to compare mathematical viewpoints, show what each reveals, and suggest what to develop next."
 
 policy:
   allow_implicit_invocation: false

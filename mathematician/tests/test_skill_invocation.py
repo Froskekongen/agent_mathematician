@@ -58,6 +58,20 @@ class SkillInvocationTest(unittest.TestCase):
             for callee in SKILL_REFERENCE.findall(text):
                 self.assertIn(callee, skills, f"{caller} names missing skill {callee}")
 
+    def test_relative_links_resolve_in_installed_suite(self) -> None:
+        installer = runpy.run_path(str(REPO_ROOT / "mathematician" / "install_skills.py"))
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "skills"
+            with redirect_stdout(io.StringIO()):
+                installer["install"](SKILLS, root, dry_run=False)
+            for path in root.rglob("*.md"):
+                for link in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
+                    if link.startswith(("http://", "https://", "#")):
+                        continue
+                    target = (path.parent / link.split("#")[0]).resolve()
+                    self.assertTrue(target.is_relative_to(root.resolve()), link)
+                    self.assertTrue(target.is_file(), f"{path} links to missing {link}")
+
     def test_review_workers_and_integrity_are_implicitly_available(self) -> None:
         actual: set[str] = set()
         for name, text in self.skill_texts().items():
@@ -224,6 +238,7 @@ class SkillInvocationTest(unittest.TestCase):
             protocol_path.resolve(),
             {(explain_path.parent / target).resolve() for target in targets},
         )
+
     def test_proof_exposition_has_distinct_scope_and_memory_ownership(self) -> None:
         exposition = " ".join(
             self.skill_texts()["write-proof-exposition"].split()
@@ -258,7 +273,13 @@ class SkillInvocationTest(unittest.TestCase):
             for name, text in self.skill_texts().items()
         }
         for name in ("explore-mathematical-structure", "explore-proof-strategies"):
-            self.assertIn("proof handoff", skills[name])
+            # The handoff can be ordinary prose. Check its content, not its heading.
+            text = skills[name]
+            self.assertIn("exact claim", text, name)
+            self.assertIn("assumptions", text, name)
+            self.assertRegex(text, r"\b(evidence|tests|cases checked)\b", name)
+            self.assertRegex(text, r"\b(open step|crux|missing lemma)\b", name)
+            self.assertRegex(text, r"unverified candidate|not certified", name)
         self.assertRegex(skills["explain-mathematics"], r"proof.{0,20}optional")
 
         audit = skills["audit-assumptions"]

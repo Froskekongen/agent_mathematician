@@ -6,123 +6,73 @@ disable-model-invocation: true
 
 # Research Mathematics
 
-Resolve one substantial claim: prove it, refute it, repair it, or locate the
-exact point that remains open. Follow the
-[shared mathematical integrity](../mathematical-integrity/SKILL.md) and the
-complete research-only
-[claim-resolution process](references/claim-resolution.md). That process
-determines status, not the voice or order of the mathematics. If the objects are
-unclear, recommend `$formalize-concepts`; if the right claim is not yet clear,
-recommend `$explore-mathematical-structure`.
+Follow [shared mathematical integrity](../mathematical-integrity/SKILL.md).
+The checks below govern what you can claim. Discovery can proceed in any order.
 
-For authorized file-backed work or explicit research-history retrieval, read
-the [research-memory rules](references/research-memory.md). Chat-only work
-creates no theory files. This skill is the sole writer in its round.
+Default to chat without theory files. For authorized file-backed work or
+explicit history retrieval, follow the [research-memory rules](references/research-memory.md).
+The coordinator alone writes. Before searching for unpublished material, follow
+the [privacy rules](../explore-mathematical-structure/references/literature-and-privacy.md).
 
-## 1. Fix the exact claim
+## 1. Identify the question
 
-Write the claim in a form on which a proof can bear: give its interpretation,
-typed objects, domains, quantifiers, definitions, assumptions, permitted
-axioms, and representative non-vacuous cases. Separate the submitted claim from
-any repaired or restricted version.
+Distinguish the submitted claim from interpretations, repairs and auxiliary
+claims. Explore under explicit provisional assumptions if useful. Resolve any
+ambiguity that changes the answer before attributing a result to the original.
 
-Give the exact candidate a content digest before review. A changed statement is
-a new target: give it a new digest and repeat every affected check. Do not begin
-proof work until every symbol and qualifier has a meaning and the claim is
-well-posed.
+## 2. Pursue the mathematics
 
-## 2. Learn from examples and choose an idea
+Follow a promising idea directly or compare approaches when that helps.
+Use examples, variations or exploratory calculations where they inform the
+argument. If progress stalls, check whether the obstruction comes from an
+earlier choice. A failed intermediate claim may rule out only that approach.
+Recheck suggestions from prior work against this problem.
 
-Work through the smallest nontrivial cases, a representative case, and a
-boundary or near miss. Use them to test the statement and discover what might
-make its conclusion follow from its hypotheses.
+For material computation or executable checking, follow
+[computational-checking.md](references/computational-checking.md).
+Keep hand-checkable calculations inline.
 
-Compare proof ideas only far enough to choose one. A credible route explains
-why the hypotheses matter, what intermediate statement would unlock the proof,
-and where the difficulty lies. If route selection needs substantial
-exploration, recommend `$explore-proof-strategies`.
+## 3. Prepare a candidate for judgment
 
-Use material computation only when it can decide the claim, the choice of
-route, or an essential step. Then read
-[computational-checking.md](references/computational-checking.md) and apply the
-appropriate mode. Decide materiality first; do not load that reference merely
-to classify a hand-checkable calculation.
-
-Choose a route only for a mathematical reason; otherwise make an explicit
-proof-strategy handoff.
-
-## 3. Construct the argument
-
-Organize the argument by mathematical dependence. For each nonroutine step, say
-what it accomplishes, which hypotheses it uses, and where the idea comes from.
-Match imported theorems to the present notation, assumptions, and conventions.
-
-Prove each load-bearing inference and state every unfinished one plainly. A
-repair is a mathematical change, not a silent edit. Challenge the candidate
-only when every dependency is proved or has one precise open obligation; any
-such obligation rules out `PROVED`.
+Before review or assigning any status, read and apply the complete
+[claim-resolution criteria](references/claim-resolution.md). Reconstruct what
+the argument actually establishes for the exact target. Account for each
+dependency, including any precise open obligations. If there is no candidate
+to review, report the evidence and remaining uncertainty under those criteria.
 
 ## 4. Challenge the unchanged candidate
 
-Challenge one unchanged candidate. Bundle the exact claim, proof map,
-assumptions, sources, axioms, and artifacts under one digest. Dispatch two
-fresh, mutually isolated, read-only contexts on that candidate, digest, and no
-peer report: the first prompt invokes `$destroy-theory`; the second invokes
-`$audit-assumptions`.
+Bundle the exact claim, argument, assumptions, sources, axioms and artifacts
+under one content digest. Dispatch two fresh, mutually isolated, read-only
+contexts on that candidate, digest, and no peer report. The first prompt
+invokes `$destroy-theory`. The second invokes `$audit-assumptions`.
 
-Reject a report with a mismatched `candidate_digest`. Combine duplicate
-`requested_attacks` and `requested_assumption_audits`. After the initial pair,
-allow at most one fresh call to each worker containing all unseen requests of
-its type. Do not start a recursive review loop; preserve later requests as open
-work. The coordinator routes review work and integrates or repairs findings as
-sole writer; specialists only review. A material repair gets a new digest and
-repeats both reviews. If fresh isolation is unavailable, this review remains
-unfinished.
+Reject a report with a mismatched `candidate_digest`. Deduplicate
+`requested_attacks` and `requested_assumption_audits`. Allow at most one
+fresh call to each worker for all unseen requests of its type. Record further
+requests as open. The coordinator routes review work and integrates or repairs
+findings as sole writer. Specialists only review.
 
-Treat the challenge as complete only when both reports cover the same unchanged
-version and every important finding has been resolved, accepted as an open
-issue, or shown not to apply.
+Both reports must cover the same version. Resolve material findings or identify
+them as open. If isolation is unavailable, report the missing review.
 
 ## 5. Verify the central argument independently
 
-Give the stabilized candidate to a fresh verifier. Choose a check that bears on
-the crux, such as a second derivation, an independent reconstruction, an
-alternative characterization, or an audited checker. A different model or
-qualified human may also provide the check. Withhold the submitted proof when
-asking for an independent derivation and withhold persuasive narrative during
-correctness review.
+Use a fresh verifier on the stabilized version. For an independent derivation,
+send the exact question without the proposed solution. For a correctness audit,
+send the argument without persuasive commentary. Compare against the candidate.
+A material repair requires a new digest, both reviews and fresh verification.
 
-For an essential computation, have the fresh verifier check the witness or
-certificate, or replay the checker under the computational-checking rules.
-Resolve every discrepancy against the same version; a material change restarts
-challenge and verification.
+## 6. Report the result
 
-Do not report `PROVED` until an independent check covers the central argument
-and every discrepancy has been resolved. Record any failure or inability to
-verify; it leaves the claim at a lower status.
+Assign the warranted status. `PROVED` requires the full chain on one unchanged
+candidate. Distinguish a missing review from a mathematical gap.
 
-## 6. Set the status and write the mathematics
+Explain the result, the decisive idea and the limits of the argument. Give
+enough detail to check it. Keep review records and technical provenance
+separate from the mathematics. For writable work, close the document and
+companion under the memory rules.
 
-Assign status under the claim-resolution process. `PROVED` requires one final,
-unchanged target to pass the complete chain. Otherwise use the strongest honest
-lower status and name the exact obstruction or open step.
-
-Write for a mathematician, not for the internal workflow. Explain why the
-question matters, what the examples reveal, and why the proof or counterexample
-works. Place the exact statement, assumptions, limitations, and open questions
-where they clarify the argument. Put digests, routing, check histories, and
-detailed provenance in a technical note or research memory.
-
-Only after the status is stable, consider natural strengthenings, weakenings,
-or extensions. Recommend `$audit-assumptions` when minimizing hypotheses
-becomes substantial. Any accepted change creates a new target and repeats the
-affected checks. When attribution or novelty matters, search primary literature
-for the exact claim and equivalent formulations, match assumptions, and report
-what was searched.
-
-For file-backed work, keep accepted mathematics in canonical Markdown, retain
-only reusable background in memory, and finish under the research-memory rules.
-
-When a stabilized proof needs a cross-specialty mathematical account, recommend
-`$write-proof-exposition` rather than expanding this research round into a
-separate writing task.
+If the next task is substantial, suggest the relevant skill, such as
+`$explore-proof-strategies` for comparing approaches or
+`$write-proof-exposition` for a cross-specialty account.
