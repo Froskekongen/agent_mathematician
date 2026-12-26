@@ -2,6 +2,10 @@
 
 December 26, 2026 · Review of `ff95ce2` and a small chat experiment
 
+“Final” here refers to the version in this pilot, `ccd9d96`. See the
+[open-ended research follow-up](../open-questions/README.md) for the
+later entry prompts and conditional claim review.
+
 **Some instructions prescribe a method before the problem warrants it.**
 The clearest examples are a required sequence of examples and early commitment
 to one approach in `research-mathematics`. The proposed revision keeps the
